@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1b365d" />
+  <meta name="description" content="대한민국재향군인회 서산시 청년단 신입 회원 가입 신청서" />
+  <title>대한민국재향군인회 서산시 청년단 · 신입 회원 가입 신청서</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-2: #26497a;
+      --navy-3: #12243f;
+      --gold: #c59b27;
+      --gold-light: #f1d27c;
+      --bg: #e9eef5;
+      --surface: #ffffff;
+      --field: #fbfcfe;
+      --border: #cfdae8;
+      --line: #e6edf6;
+      --text: #0f172a;
+      --muted: #5b6b82;
+      --err: #dc2626;
+      --err-bg: #fef2f2;
+      --ok: #0f7a4f;
+      --ok-bg: #ecfdf3;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(18, 36, 63, 0.12);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    [hidden] { display: none !important; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      background-image: radial-gradient(900px 420px at 50% -140px, #dbe5f3 0%, rgba(219, 229, 243, 0) 70%);
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, -apple-system, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    .shell {
+      max-width: 640px;
+      margin: 0 auto;
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    }
+
+    /* ── Hero ─────────────────────────────── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(138deg, #14294a 0%, #1b365d 52%, #2a4f85 100%);
+      color: #fff;
+      padding: 26px 20px 24px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(241, 210, 124, 0.22) 0%, rgba(241, 210, 124, 0) 68%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .emblem {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand { display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-org {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--gold-light);
+    }
+    .brand-team {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+    .hero-title {
+      position: relative;
+      z-index: 1;
+      margin: 18px 0 0;
+      font-size: 30px;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      position: relative;
+      z-index: 1;
+      margin: 8px 0 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.82);
+      word-break: keep-all;
+    }
+
+    /* ── Cards ────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      margin: 16px 14px 0;
+      padding: 6px 20px 22px;
+    }
+
+    .field {
+      padding: 20px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .field:last-of-type { border-bottom: none; }
+
+    .label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 11px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #132647;
+      letter-spacing: -0.01em;
+    }
+    .num {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: #e8eff8;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 7px;
+      letter-spacing: 0;
+    }
+    .tag.req { background: #fdf1d2; color: #7c5a09; }
+    .tag.opt { background: #edf1f7; color: #5b6b82; }
+
+    .input, .textarea {
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--field);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .input::placeholder, .textarea::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+      opacity: 1;
+    }
+    .input:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--navy-2);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(38, 73, 122, 0.16);
+    }
+    .textarea {
+      min-height: 104px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .help {
+      margin: 8px 2px 0;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+    .err-msg {
+      display: none;
+      margin: 8px 2px 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--err);
+    }
+    .field.invalid .err-msg { display: block; }
+    .field.invalid .input,
+    .field.invalid .textarea {
+      border-color: var(--err);
+      background: var(--err-bg);
+    }
+    .field.invalid .input:focus,
+    .field.invalid .textarea:focus {
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.14);
+    }
+
+    /* ── Chips ────────────────────────────── */
+    .chips { display: grid; gap: 8px; }
+    .chips-3 { grid-template-columns: repeat(3, 1fr); }
+    .chips-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .chip {
+      min-height: 50px;
+      padding: 6px 4px;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: #1e3352;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.08s ease;
+      user-select: none;
+    }
+    .chip:active { transform: scale(0.97); }
+    .chip:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .chip.selected {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(27, 54, 93, 0.28);
+    }
+    .other-wrap { margin-top: 10px; }
+
+    .rank-input { margin-top: 10px; }
+
+    /* ── Submit ───────────────────────────── */
+    .submit-wrap { padding-top: 20px; }
+    .submit-error {
+      margin: 0 0 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--err-bg);
+      border: 1.5px solid #fecaca;
+      color: #b91c1c;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .submit-btn {
+      width: 100%;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1b365d 0%, #2b528a 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(27, 54, 93, 0.28);
+      transition: transform 0.08s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+    .submit-btn:active { transform: scale(0.985); }
+    .submit-btn:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: default;
+      box-shadow: none;
+    }
+    .submit-btn svg { flex-shrink: 0; }
+
+    /* ── Done ─────────────────────────────── */
+    .done-card {
+      padding: 30px 22px 24px;
+      text-align: center;
+    }
+    .done-icon {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--ok-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .done-title {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #132647;
+      word-break: keep-all;
+    }
+    .done-sub {
+      margin: 8px 0 0;
+      font-size: 16px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+    .done-note {
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f1f5fb;
+      font-size: 14px;
+      color: #4a5b73;
+      word-break: keep-all;
+    }
+    .summary {
+      margin: 20px 0 0;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: left;
+      background: #fbfcfe;
+    }
+    .summary-row {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row dt {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .summary-row dd {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #132647;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .ghost-btn {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 18px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ghost-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+    /* ── Privacy & footer ─────────────────── */
+    .privacy-box {
+      margin: 16px 14px 0;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #edf3fa;
+      border: 1px solid #d5e2f1;
+      color: #33465f;
+    }
+    .privacy-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #132647;
+      margin-bottom: 6px;
+    }
+    .privacy-box p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .privacy-box strong { color: #132647; }
+
+    .foot {
+      padding: 22px 20px 0;
+      text-align: center;
+      font-size: 13px;
+      color: #7b8aa0;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Desktop ──────────────────────────── */
+    @media (min-width: 700px) {
+      .shell { padding-top: 28px; }
+      .hero {
+        border-radius: 22px;
+        padding: 32px 30px 28px;
+      }
+      .hero-title { font-size: 34px; }
+      .card { margin: 18px 0 0; padding: 6px 28px 26px; }
+      .privacy-box { margin: 18px 0 0; }
+      .summary-row { grid-template-columns: 120px 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-top">
+        <svg class="emblem" viewBox="0 0 72 72" aria-hidden="true">
+          <defs>
+            <linearGradient id="emGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f6dc94" />
+              <stop offset="1" stop-color="#c9992a" />
+            </linearGradient>
+          </defs>
+          <circle cx="36" cy="36" r="34" fill="rgba(255,255,255,0.08)" stroke="url(#emGold)" stroke-width="2" />
+          <circle cx="36" cy="36" r="27.5" fill="none" stroke="url(#emGold)" stroke-width="1.2" stroke-opacity="0.65" />
+          <path d="M36 14.5l6.1 12.4 13.7 2-9.9 9.6 2.3 13.6L36 45.7l-12.2 6.4 2.3-13.6-9.9-9.6 13.7-2z" fill="url(#emGold)" />
+        </svg>
+        <div class="brand">
+          <span class="brand-org">대한민국재향군인회</span>
+          <span class="brand-team">서산시 청년단</span>
+        </div>
+      </div>
+      <h1 class="hero-title">신입 회원 가입 신청서</h1>
+      <p class="hero-sub">아래 내용을 작성해 제출해 주시면 사무국장이 확인 후 연락드립니다.</p>
+    </header>
+
+    <main>
+      <section class="card" id="formCard" aria-label="가입 신청서 작성">
+        <form id="applyForm" novalidate autocomplete="on">
+          <!-- 1. 성명 -->
+          <div class="field" data-field="name">
+            <label class="label" for="name">
+              <span class="num">1</span><span class="label-text">성명</span><span class="tag req">필수</span>
+            </label>
+            <input class="input" id="name" name="name" type="text" autocomplete="name"
+                   placeholder="성명을 입력해 주세요" maxlength="40" required aria-describedby="err-name" />
+            <p class="err-msg" id="err-name" role="alert"></p>
+          </div>
+
+          <!-- 2. 생년월일 -->
+          <div class="field" data-field="birth_date">
+            <label class="label" for="birth_date">
+              <span class="num">2</span><span class="label-text">생년월일</span><span class="tag req">필수</span>
+            </label>
+            <input class="input" id="birth_date" name="birth_date" type="text" inputmode="numeric"
+                   autocomplete="bday" placeholder="예: 1985-03-15 또는 850315" maxlength="10" required aria-describedby="help-birth err-birth_date" />
+            <p class="help" id="help-birth">주민등록번호 앞 6자리(예: 850315)만 입력하셔도 됩니다.</p>
+            <p class="err-msg" id="err-birth_date" role="alert"></p>
+          </div>
+
+          <!-- 3. 연락처 -->
+          <div class="field" data-field="phone">
+            <label class="label" for="phone">
+              <span class="num">3</span><span class="label-text">연락처</span><span class="tag req">필수</span>
+            </label>
+            <input class="input" id="phone" name="phone" type="tel" inputmode="numeric"
+                   autocomplete="tel" placeholder="010-1234-5678" maxlength="13" required aria-describedby="help-phone err-phone" />
+            <p class="help" id="help-phone">숫자만 입력하셔도 하이픈(-)이 자동으로 들어갑니다.</p>
+            <p class="err-msg" id="err-phone" role="alert"></p>
+          </div>
+
+          <!-- 4. 군종 -->
+          <div class="field" data-field="military_branch">
+            <div class="label" id="label-branch">
+              <span class="num">4</span><span class="label-text">군종</span><span class="tag req">필수</span>
+            </div>
+            <div class="chips chips-3" id="branchChips" role="group" aria-labelledby="label-branch">
+              <button type="button" class="chip" data-branch="육군">육군</button>
+              <button type="button" class="chip" data-branch="해군">해군</button>
+              <button type="button" class="chip" data-branch="공군">공군</button>
+              <button type="button" class="chip" data-branch="해병대">해병대</button>
+              <button type="button" class="chip" data-branch="의경/전경">의경/전경</button>
+              <button type="button" class="chip" data-branch="기타">기타</button>
+            </div>
+            <div class="other-wrap" id="branchOtherWrap" hidden>
+              <input class="input" id="branchOther" type="text" autocomplete="off"
+                     placeholder="군종을 직접 입력해 주세요" maxlength="30" aria-label="기타 군종 직접 입력" />
+            </div>
+            <p class="err-msg" id="err-military_branch" role="alert"></p>
+          </div>
+
+          <!-- 5. 계급 -->
+          <div class="field" data-field="rank">
+            <div class="label" id="label-rank">
+              <span class="num">5</span><span class="label-text">계급</span><span class="tag req">필수</span>
+            </div>
+            <div class="chips chips-4" id="rankChips" role="group" aria-labelledby="label-rank">
+              <button type="button" class="chip" data-rank="이병">이병</button>
+              <button type="button" class="chip" data-rank="일병">일병</button>
+              <button type="button" class="chip" data-rank="상병">상병</button>
+              <button type="button" class="chip" data-rank="병장">병장</button>
+              <button type="button" class="chip" data-rank="하사">하사</button>
+              <button type="button" class="chip" data-rank="중사">중사</button>
+              <button type="button" class="chip" data-rank="상사">상사</button>
+              <button type="button" class="chip" data-rank="원사">원사</button>
+              <button type="button" class="chip" data-rank="소위">소위</button>
+              <button type="button" class="chip" data-rank="중위">중위</button>
+              <button type="button" class="chip" data-rank="대위">대위</button>
+            </div>
+            <input class="input rank-input" id="rank" name="rank" type="text" autocomplete="off"
+                   placeholder="직접 입력 가능 (예: 병장)" maxlength="20" aria-label="계급" aria-describedby="err-rank" />
+            <p class="err-msg" id="err-rank" role="alert"></p>
+          </div>
+
+          <!-- 6. 군번 -->
+          <div class="field" data-field="service_number">
+            <label class="label" for="service_number">
+              <span class="num">6</span><span class="label-text">군번</span><span class="tag opt">선택</span>
+            </label>
+            <input class="input" id="service_number" name="service_number" type="text" autocomplete="off"
+                   placeholder="예: 12-345678-90" maxlength="30" aria-describedby="help-service" />
+            <p class="help" id="help-service">기억나지 않으면 비워 두셔도 됩니다.</p>
+          </div>
+
+          <!-- 7. 주소 -->
+          <div class="field" data-field="address">
+            <label class="label" for="address">
+              <span class="num">7</span><span class="label-text">주소</span><span class="tag req">필수</span>
+            </label>
+            <input class="input" id="address" name="address" type="text" autocomplete="street-address"
+                   placeholder="예: 서산시 해미면 ..." maxlength="120" required aria-describedby="help-address err-address" />
+            <p class="help" id="help-address">읍·면·동까지 포함해 적어 주세요.</p>
+            <p class="err-msg" id="err-address" role="alert"></p>
+          </div>
+
+          <!-- 8. 직업 또는 직장 -->
+          <div class="field" data-field="job">
+            <label class="label" for="job">
+              <span class="num">8</span><span class="label-text">직업 또는 직장</span><span class="tag req">필수</span>
+            </label>
+            <input class="input" id="job" name="job" type="text" autocomplete="organization-title"
+                   placeholder="예: 회사원, 자영업, 공무원, 학생" maxlength="60" required aria-describedby="err-job" />
+            <p class="err-msg" id="err-job" role="alert"></p>
+          </div>
+
+          <!-- 9. 추천인 / 메모 -->
+          <div class="field" data-field="note">
+            <label class="label" for="note">
+              <span class="num">9</span><span class="label-text">추천인 / 메모</span><span class="tag opt">선택</span>
+            </label>
+            <textarea class="textarea" id="note" name="note" rows="3" maxlength="500"
+                      placeholder="추천인 성함이나 전달하실 내용이 있으면 적어 주세요."></textarea>
+          </div>
+
+          <div class="submit-wrap">
+            <p class="submit-error" id="submitError" role="alert" hidden></p>
+            <button class="submit-btn" id="submitBtn" type="submit">
+              <span class="submit-label">가입 신청서 제출</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4.5 12h13M12.5 6.5L18 12l-5.5 5.5" stroke="#f1d27c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card done-card" id="doneCard" aria-live="polite" hidden>
+        <div class="done-icon" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0f7a4f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h2 class="done-title">가입 신청이 접수되었습니다</h2>
+        <p class="done-sub">서산시 재향군인회 청년단 사무국장이 확인 후 연락드립니다.</p>
+        <dl class="summary" id="doneSummary" aria-label="입력하신 내용 요약"></dl>
+        <p class="done-note">입력하신 정보는 청년단 가입 등록 목적으로만 사용되며 사무국장에게만 전달됩니다.</p>
+        <button type="button" class="ghost-btn" id="resetBtn">새 신청서 작성하기</button>
+      </section>
+
+      <aside class="privacy-box" aria-label="개인정보 안내">
+        <div class="privacy-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="5" y="10.5" width="14" height="9.5" rx="2.2" stroke="#1b365d" stroke-width="2" />
+            <path d="M8.2 10.5V7.8a3.8 3.8 0 017.6 0v2.7" stroke="#1b365d" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          개인정보 안내
+        </div>
+        <p>입력하신 정보는 <strong>서산시 재향군인회 청년단 가입 등록 목적</strong>으로만 사용되며, <strong>사무국장에게만 전달</strong>됩니다. 다른 용도로 사용하거나 외부에 제공하지 않습니다.</p>
+      </aside>
+
+      <footer class="foot">대한민국재향군인회 서산시 청년단</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ── Supabase 설정 (Publishable key만 사용) ──────────────────────────
+      var SUPABASE_URL = 'https://iuivgzllnahusaihendz.supabase.co';
+      var SUPABASE_KEY = 'sb_publishable_oR7XkdNu30Oxgof1EwoR1w_uwCL2ENy';
+      var ENDPOINT = SUPABASE_URL + '/rest/v1/youth_applications';
+
+      function $(sel) { return document.querySelector(sel); }
+
+      var form = $('#applyForm');
+      var formCard = $('#formCard');
+      var doneCard = $('#doneCard');
+      var doneSummary = $('#doneSummary');
+      var submitBtn = $('#submitBtn');
+      var submitLabel = submitBtn.querySelector('.submit-label');
+      var submitError = $('#submitError');
+      var resetBtn = $('#resetBtn');
+
+      var nameInput = $('#name');
+      var birthInput = $('#birth_date');
+      var phoneInput = $('#phone');
+      var branchChips = Array.prototype.slice.call(document.querySelectorAll('#branchChips .chip'));
+      var branchOtherWrap = $('#branchOtherWrap');
+      var branchOther = $('#branchOther');
+      var rankChips = Array.prototype.slice.call(document.querySelectorAll('#rankChips .chip'));
+      var rankInput = $('#rank');
+      var serviceInput = $('#service_number');
+      var addressInput = $('#address');
+      var jobInput = $('#job');
+      var noteInput = $('#note');
+
+      var selectedBranch = '';
+      var submitting = false;
+
+      var REQUIRED_FIELDS = ['name', 'birth_date', 'phone', 'military_branch', 'rank', 'address', 'job'];
+
+      // ── 오류 표시 ───────────────────────────────────────────────────────
+      function fieldWrap(field) {
+        return document.querySelector('.field[data-field="' + field + '"]');
+      }
+      function setError(field, msg) {
+        var wrap = fieldWrap(field);
+        if (!wrap) return;
+        wrap.classList.add('invalid');
+        var el = wrap.querySelector('.err-msg');
+        if (el) el.textContent = msg;
+        var controls = wrap.querySelectorAll('input, textarea');
+        for (var i = 0; i < controls.length; i++) controls[i].setAttribute('aria-invalid', 'true');
+      }
+      function clearError(field) {
+        var wrap = fieldWrap(field);
+        if (!wrap) return;
+        wrap.classList.remove('invalid');
+        var el = wrap.querySelector('.err-msg');
+        if (el) el.textContent = '';
+        var controls = wrap.querySelectorAll('input, textarea');
+        for (var i = 0; i < controls.length; i++) controls[i].removeAttribute('aria-invalid');
+      }
+      function clearAllErrors() {
+        for (var i = 0; i < REQUIRED_FIELDS.length; i++) clearError(REQUIRED_FIELDS[i]);
+        submitError.hidden = true;
+      }
+
+      // ── 생년월일 정규화 ─────────────────────────────────────────────────
+      function normalizeBirthDate(raw) {
+        var trimmed = String(raw || '').trim();
+        if (!trimmed) return '';
+        var digits = trimmed.replace(/[^0-9]/g, '');
+        if (digits.length === 8) {
+          return digits.slice(0, 4) + '-' + digits.slice(4, 6) + '-' + digits.slice(6, 8);
+        }
+        if (digits.length === 6) {
+          var yy = parseInt(digits.slice(0, 2), 10);
+          var currentYY = new Date().getFullYear() % 100;
+          var year = yy <= currentYY ? 2000 + yy : 1900 + yy;
+          return year + '-' + digits.slice(2, 4) + '-' + digits.slice(4, 6);
+        }
+        var m = trimmed.match(/^(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\.?$/);
+        if (m) {
+          return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+        }
+        return '';
+      }
+      function isValidDate(iso) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+        if (!m) return false;
+        var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+        var dt = new Date(y, mo - 1, d);
+        if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return false;
+        if (y < 1900 || y > new Date().getFullYear()) return false;
+        if (dt.getTime() > Date.now()) return false;
+        return true;
+      }
+
+      // ── 연락처 자동 하이픈 ──────────────────────────────────────────────
+      function formatPhone(raw) {
+        var d = String(raw || '').replace(/\D/g, '').slice(0, 11);
+        if (!d) return '';
+        if (d.indexOf('02') === 0) {
+          if (d.length <= 2) return d;
+          if (d.length <= 5) return '02-' + d.slice(2);
+          if (d.length <= 9) return '02-' + d.slice(2, 5) + '-' + d.slice(5);
+          return '02-' + d.slice(2, 6) + '-' + d.slice(6, 10);
+        }
+        if (d.length <= 3) return d;
+        if (d.length <= 6) return d.slice(0, 3) + '-' + d.slice(3);
+        if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+        return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+      }
+      function isValidPhone(formatted) {
+        var d = formatted.replace(/\D/g, '');
+        if (d.length < 9 || d.length > 11) return false;
+        if (d.charAt(0) !== '0') return false;
+        if (d.indexOf('010') === 0 && d.length !== 11) return false;
+        return true;
+      }
+
+      // ── 군종 칩 ─────────────────────────────────────────────────────────
+      branchChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          selectedBranch = chip.getAttribute('data-branch') || '';
+          branchChips.forEach(function (c) { c.classList.toggle('selected', c === chip); });
+          var isOther = selectedBranch === '기타';
+          branchOtherWrap.hidden = !isOther;
+          if (isOther) {
+            branchOther.focus();
+          } else {
+            branchOther.value = '';
+          }
+          clearError('military_branch');
+        });
+      });
+      branchOther.addEventListener('input', function () { clearError('military_branch'); });
+
+      // ── 계급 칩 + 직접 입력 ─────────────────────────────────────────────
+      function syncRankChip() {
+        var val = rankInput.value.trim();
+        rankChips.forEach(function (c) {
+          c.classList.toggle('selected', c.getAttribute('data-rank') === val);
+        });
+      }
+      rankChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          rankInput.value = chip.getAttribute('data-rank') || '';
+          syncRankChip();
+          clearError('rank');
+        });
+      });
+      rankInput.addEventListener('input', function () {
+        syncRankChip();
+        clearError('rank');
+      });
+
+      // ── 입력 이벤트로 오류 지우기 ───────────────────────────────────────
+      nameInput.addEventListener('input', function () { clearError('name'); });
+      addressInput.addEventListener('input', function () { clearError('address'); });
+      jobInput.addEventListener('input', function () { clearError('job'); });
+
+      birthInput.addEventListener('input', function () { clearError('birth_date'); });
+      birthInput.addEventListener('blur', function () {
+        var iso = normalizeBirthDate(birthInput.value);
+        if (iso && isValidDate(iso)) birthInput.value = iso;
+      });
+
+      phoneInput.addEventListener('input', function () {
+        var formatted = formatPhone(phoneInput.value);
+        if (phoneInput.value !== formatted) phoneInput.value = formatted;
+        clearError('phone');
+      });
+
+      // ── 검증 + 값 수집 ──────────────────────────────────────────────────
+      function collectForm() {
+        var errors = {};
+        var values = {};
+
+        var name = nameInput.value.trim();
+        if (!name) errors.name = '성명을 입력해 주세요.';
+        values.name = name;
+
+        var birthRaw = birthInput.value.trim();
+        var birthIso = normalizeBirthDate(birthRaw);
+        if (!birthRaw) errors.birth_date = '생년월일을 입력해 주세요.';
+        else if (!birthIso || !isValidDate(birthIso)) errors.birth_date = '생년월일 형식을 확인해 주세요. (예: 1985-03-15 또는 850315)';
+        values.birth_date = birthIso || birthRaw;
+
+        var phone = phoneInput.value.trim();
+        if (!phone) errors.phone = '연락처를 입력해 주세요.';
+        else if (!isValidPhone(phone)) errors.phone = '연락처 형식을 확인해 주세요. (예: 010-1234-5678)';
+        values.phone = phone;
+
+        var branch = '';
+        if (selectedBranch === '기타') {
+          branch = branchOther.value.trim();
+          if (!branch) errors.military_branch = '기타 군종을 직접 입력해 주세요.';
+        } else if (!selectedBranch) {
+          errors.military_branch = '군종을 선택해 주세요.';
+        } else {
+          branch = selectedBranch;
+        }
+        values.military_branch = branch;
+
+        var rank = rankInput.value.trim();
+        if (!rank) errors.rank = '계급을 선택하거나 직접 입력해 주세요.';
+        values.rank = rank;
+
+        values.service_number = serviceInput.value.trim();
+
+        var address = addressInput.value.trim();
+        if (!address) errors.address = '주소를 입력해 주세요. (읍·면·동 포함)';
+        values.address = address;
+
+        var job = jobInput.value.trim();
+        if (!job) errors.job = '직업 또는 직장을 입력해 주세요.';
+        values.job = job;
+
+        values.note = noteInput.value.trim();
+
+        return { errors: errors, values: values };
+      }
+
+      // ── 제출 ────────────────────────────────────────────────────────────
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (submitting) return;
+        clearAllErrors();
+
+        var result = collectForm();
+        var errorKeys = Object.keys(result.errors);
+        if (errorKeys.length > 0) {
+          errorKeys.forEach(function (k) { setError(k, result.errors[k]); });
+          var first = fieldWrap(errorKeys[0]);
+          if (first) {
+            first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            var focusable = first.querySelector('input:not([hidden]), textarea, button');
+            if (focusable) focusable.focus({ preventScroll: true });
+          }
+          return;
+        }
+
+        var v = result.values;
+        if (v.birth_date) birthInput.value = v.birth_date;
+
+        var payload = {
+          name: v.name,
+          birth_date: v.birth_date,
+          phone: v.phone,
+          military_branch: v.military_branch,
+          rank: v.rank,
+          address: v.address,
+          job: v.job
+        };
+        if (v.service_number) payload.service_number = v.service_number;
+        if (v.note) payload.note = v.note;
+
+        submitting = true;
+        submitBtn.disabled = true;
+        submitLabel.textContent = '제출 중...';
+        submitError.hidden = true;
+
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          if (!res.ok) {
+            return res.text().then(function (body) {
+              throw new Error('HTTP ' + res.status + (body ? ' ' + body.slice(0, 200) : ''));
+            });
+          }
+          showDone(payload);
+        }).catch(function (err) {
+          console.warn('[가입신청] 제출 실패:', err);
+          submitError.textContent = '제출에 실패했습니다. 인터넷 연결을 확인하신 뒤 다시 한 번 제출해 주세요.';
+          submitError.hidden = false;
+          submitBtn.disabled = false;
+          submitLabel.textContent = '가입 신청서 제출';
+          submitting = false;
+          submitError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      function showDone(payload) {
+        var rows = [
+          ['성명', payload.name],
+          ['생년월일', payload.birth_date],
+          ['연락처', payload.phone],
+          ['군종', payload.military_branch],
+          ['계급', payload.rank],
+          ['군번', payload.service_number || '미입력'],
+          ['주소', payload.address],
+          ['직업·직장', payload.job],
+          ['추천인·메모', payload.note || '미입력']
+        ];
+
+        doneSummary.innerHTML = '';
+        rows.forEach(function (row) {
+          var wrap = document.createElement('div');
+          wrap.className = 'summary-row';
+          var dt = document.createElement('dt');
+          dt.textContent = row[0];
+          var dd = document.createElement('dd');
+          dd.textContent = row[1];
+          wrap.appendChild(dt);
+          wrap.appendChild(dd);
+          doneSummary.appendChild(wrap);
+        });
+
+        formCard.hidden = true;
+        doneCard.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      resetBtn.addEventListener('click', function () {
+        form.reset();
+        selectedBranch = '';
+        branchChips.forEach(function (c) { c.classList.remove('selected'); });
+        branchOtherWrap.hidden = true;
+        branchOther.value = '';
+        rankChips.forEach(function (c) { c.classList.remove('selected'); });
+        clearAllErrors();
+        submitting = false;
+        submitBtn.disabled = false;
+        submitLabel.textContent = '가입 신청서 제출';
+        doneCard.hidden = true;
+        formCard.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>

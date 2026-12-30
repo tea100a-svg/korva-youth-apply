@@ -1,0 +1,4 @@
+shots/
+test_local.py
+verify_live.py
+__pycache__/
