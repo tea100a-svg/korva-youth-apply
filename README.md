@@ -33,6 +33,7 @@
 - 처음 열면 `사무국장 · 임원 PIN` 입력 화면이 나오고, PIN이 맞으면 Supabase RPC `get_youth_applications(pin)`로 신청 목록을 불러옵니다. PIN은 페이지에 저장되어 있지 않습니다.
 - 단장님 보고용 요약 바(총 건수·상태별 건수), 보고용 표(순번·사진·성명·생년월일·연락처·군종/계급·군번·주소·직업/직장·추천인/메모·접수일시(KST)·상태), 사진 확대 모달, 상태 변경·삭제, 카톡 보고문 복사, `보고서 보기`(A4 인쇄·캡처용 화면)와 `@media print`(A4 가로)를 제공합니다.
 - 상태 변경·삭제는 PIN 검증이 포함된 RPC `update_youth_application_status(p_id, p_status, pin)` · `delete_youth_application(p_id, pin)`을 사용합니다. 상태 값은 `접수대기` · `확인중` · `승인완료` · `반려`입니다.
+- 삭제하면 신청 행과 함께 첨부 사진도 Supabase Storage(`youth-photos`)에서 지웁니다. `delete_youth_application` RPC가 해당 사진 1개에 대해 2분짜리 삭제 허용권(`youth_photo_delete_grants`)을 발급하고, Storage 정책(`youth_photos_delete_granted`)이 허용권을 확인할 때만 사진 삭제 API가 동작합니다(PIN 없이 아무 사진이나 지울 수 없음).
 - 모바일(960px 미만)에서는 카드 목록으로, 보고서 보기·인쇄에서는 표로 표시됩니다.
 
 ## 수정 방법

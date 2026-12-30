@@ -991,9 +991,41 @@
           });
       }
 
+      // ── 신청 삭제 (첨부 사진은 PIN 검증 RPC가 발급한 2분짜리 허용권으로 Storage에서 삭제) ──
+      function photoObjectName(url) {
+        var u = textOf(url);
+        var marker = '/youth-photos/';
+        var idx = u.indexOf(marker);
+        if (idx === -1) return '';
+        var name = u.slice(idx + marker.length).split('?')[0];
+        try { name = decodeURIComponent(name); } catch (e) {}
+        return name;
+      }
+
+      function deletePhotoObject(url) {
+        var name = photoObjectName(url);
+        if (!name) return Promise.resolve(true);
+        return fetch(SUPABASE_URL + '/storage/v1/object/youth-photos', {
+          method: 'DELETE',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ prefixes: [name] })
+        }).then(function (res) {
+          return res.text().then(function (t) {
+            var data = null;
+            try { data = JSON.parse(t); } catch (e) {}
+            return res.ok && Array.isArray(data) && data.length > 0;
+          });
+        }, function () { return false; });
+      }
+
       function onDelete(it) {
         if (state.busy) return;
         var nm = textOf(it.name) || '이름 없음';
+        var hasPhoto = !!textOf(it.photo_url);
         var ok = window.confirm('「' + nm + '」 님의 가입 신청을 삭제할까요?\n\n삭제하면 되돌릴 수 없으며, 첨부된 사진도 함께 삭제됩니다.');
         if (!ok) return;
         state.busy = true;
@@ -1007,7 +1039,15 @@
             }
             state.items = state.items.filter(function (x) { return x.id !== it.id; });
             render();
-            toast('「' + nm + '」 님의 신청을 삭제했습니다.');
+            if (!hasPhoto) {
+              toast('「' + nm + '」 님의 신청을 삭제했습니다.');
+              return;
+            }
+            deletePhotoObject(it.photo_url).then(function (photoDeleted) {
+              toast(photoDeleted
+                ? '「' + nm + '」 님의 신청과 첨부 사진을 삭제했습니다.'
+                : '「' + nm + '」 님의 신청은 삭제했습니다. 첨부 사진은 Storage에서 직접 지워 주세요.');
+            });
           })
           .catch(function (err) {
             state.busy = false;
