@@ -81,10 +81,16 @@
       z-index: 1;
     }
     .emblem {
-      width: 52px;
-      height: 52px;
+      width: 62px;
+      height: 62px;
       flex-shrink: 0;
       display: block;
+      box-sizing: border-box;
+      padding: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f1f4fa 100%);
+      box-shadow: 0 2px 9px rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(241, 210, 124, 0.6);
+      object-fit: contain;
     }
     .brand { display: flex; flex-direction: column; line-height: 1.25; }
     .brand-org {
@@ -444,17 +450,7 @@
   <div class="shell">
     <header class="hero">
       <div class="hero-top">
-        <svg class="emblem" viewBox="0 0 72 72" aria-hidden="true">
-          <defs>
-            <linearGradient id="emGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f6dc94" />
-              <stop offset="1" stop-color="#c9992a" />
-            </linearGradient>
-          </defs>
-          <circle cx="36" cy="36" r="34" fill="rgba(255,255,255,0.08)" stroke="url(#emGold)" stroke-width="2" />
-          <circle cx="36" cy="36" r="27.5" fill="none" stroke="url(#emGold)" stroke-width="1.2" stroke-opacity="0.65" />
-          <path d="M36 14.5l6.1 12.4 13.7 2-9.9 9.6 2.3 13.6L36 45.7l-12.2 6.4 2.3-13.6-9.9-9.6 13.7-2z" fill="url(#emGold)" />
-        </svg>
+        <img class="emblem" src="./korva-logo.png" alt="대한민국재향군인회 로고" width="62" height="62" />
         <div class="brand">
           <span class="brand-org">대한민국재향군인회</span>
           <span class="brand-team">서산시 청년단</span>
