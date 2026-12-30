@@ -354,6 +354,7 @@
     .photo-mini-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
     .photo-mini-btn.danger { color: #b91c1c; border-color: #fecaca; }
     .summary-photo-wrap { display: flex; align-items: center; gap: 12px; }
+    .summary-row.summary-row-photo { align-items: center; }
     .summary-photo {
       width: 76px;
       height: 76px;
@@ -1220,6 +1221,7 @@
           dt.textContent = row[0];
           var dd = document.createElement('dd');
           if (row[0] === '본인 사진' && payload.photo_url) {
+            wrap.classList.add('summary-row-photo');
             var box = document.createElement('span');
             box.className = 'summary-photo-wrap';
             var im = document.createElement('img');
