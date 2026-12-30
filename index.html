@@ -266,6 +266,106 @@
 
     .rank-input { margin-top: 10px; }
 
+    /* ── Photo ───────────────────────────── */
+    .photo-help { margin-top: 0; margin-bottom: 10px; }
+    .photo-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+      opacity: 0;
+    }
+    .photo-pick {
+      width: 100%;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 2px dashed #b3c4d9;
+      border-radius: var(--radius);
+      background: var(--field);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .photo-pick:hover, .photo-pick:active { border-color: var(--navy-2); background: #f1f6fc; }
+    .photo-pick:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .photo-pick svg { flex-shrink: 0; }
+    .photo-preview {
+      margin-top: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfcfe;
+    }
+    .photo-thumb {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #e8eef6;
+      display: block;
+    }
+    .photo-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .photo-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #33465f;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .photo-size { font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .photo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .photo-mini-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .photo-mini-btn:active { transform: scale(0.97); }
+    .photo-mini-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .photo-mini-btn.danger { color: #b91c1c; border-color: #fecaca; }
+    .summary-photo-wrap { display: flex; align-items: center; gap: 12px; }
+    .summary-photo {
+      width: 76px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #e8eef6;
+      display: block;
+      flex-shrink: 0;
+    }
+    .summary-photo-text { font-size: 14px; font-weight: 700; color: var(--ok); }
+
     /* ── Submit ───────────────────────────── */
     .submit-wrap { padding-top: 20px; }
     .submit-error {
@@ -569,10 +669,40 @@
             <p class="err-msg" id="err-job" role="alert"></p>
           </div>
 
-          <!-- 9. 추천인 / 메모 -->
+          <!-- 9. 본인 사진 -->
+          <div class="field" data-field="photo">
+            <div class="label">
+              <span class="num">9</span><span class="label-text">본인 사진</span><span class="tag opt">선택</span>
+            </div>
+            <p class="help photo-help" id="help-photo">회원 명부 등록용 사진입니다. 지금 없으시면 비워 두셔도 됩니다.</p>
+            <input class="photo-input" id="photo" name="photo" type="file" accept="image/*"
+                   aria-describedby="help-photo err-photo" />
+            <button type="button" class="photo-pick" id="photoPickBtn" aria-describedby="help-photo">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="6.5" width="18" height="13" rx="2.6" stroke="#1b365d" stroke-width="2" />
+                <circle cx="12" cy="13" r="3.4" stroke="#1b365d" stroke-width="2" />
+                <path d="M8.5 6.5l1.2-2h4.6l1.2 2" stroke="#1b365d" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+              <span id="photoPickLabel">사진 선택 (갤러리 · 카메라)</span>
+            </button>
+            <div class="photo-preview" id="photoPreviewWrap" hidden>
+              <img class="photo-thumb" id="photoPreview" alt="선택한 사진 미리보기" />
+              <div class="photo-info">
+                <span class="photo-name" id="photoName"></span>
+                <span class="photo-size" id="photoSize"></span>
+                <div class="photo-actions">
+                  <button type="button" class="photo-mini-btn" id="photoReselectBtn">다른 사진</button>
+                  <button type="button" class="photo-mini-btn danger" id="photoRemoveBtn">사진 삭제</button>
+                </div>
+              </div>
+            </div>
+            <p class="err-msg" id="err-photo" role="alert"></p>
+          </div>
+
+          <!-- 10. 추천인 / 메모 -->
           <div class="field" data-field="note">
             <label class="label" for="note">
-              <span class="num">9</span><span class="label-text">추천인 / 메모</span><span class="tag opt">선택</span>
+              <span class="num">10</span><span class="label-text">추천인 / 메모</span><span class="tag opt">선택</span>
             </label>
             <textarea class="textarea" id="note" name="note" rows="3" maxlength="500"
                       placeholder="추천인 성함이나 전달하실 내용이 있으면 적어 주세요."></textarea>
@@ -651,6 +781,25 @@
       var jobInput = $('#job');
       var noteInput = $('#note');
 
+      var photoInput = $('#photo');
+      var photoPickBtn = $('#photoPickBtn');
+      var photoPickLabel = $('#photoPickLabel');
+      var photoPreviewWrap = $('#photoPreviewWrap');
+      var photoPreview = $('#photoPreview');
+      var photoName = $('#photoName');
+      var photoSize = $('#photoSize');
+      var photoReselectBtn = $('#photoReselectBtn');
+      var photoRemoveBtn = $('#photoRemoveBtn');
+
+      var selectedPhoto = null;      // { file, previewUrl }
+      var uploadedPhotoUrl = '';     // 성공적으로 올린 사진의 공개 URL
+      var uploadedPhotoFile = null;  // 위 URL로 올린 파일 객체
+
+      var PHOTO_MAX_SIDE = 1000;
+      var PHOTO_JPEG_QUALITY = 0.85;
+      var PHOTO_MAX_INPUT_BYTES = 25 * 1024 * 1024;
+      var STORAGE_BUCKET = 'youth-photos';
+
       var selectedBranch = '';
       var submitting = false;
 
@@ -680,6 +829,7 @@
       }
       function clearAllErrors() {
         for (var i = 0; i < REQUIRED_FIELDS.length; i++) clearError(REQUIRED_FIELDS[i]);
+        clearError('photo');
         submitError.hidden = true;
       }
 
@@ -840,6 +990,119 @@
         return { errors: errors, values: values };
       }
 
+      // ── 사진 선택 / 미리보기 ────────────────────────────────────
+      function formatBytes(n) {
+        if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(1) + 'MB';
+        return Math.max(1, Math.round(n / 1024)) + 'KB';
+      }
+
+      function clearPhotoSelection() {
+        if (selectedPhoto && selectedPhoto.previewUrl) URL.revokeObjectURL(selectedPhoto.previewUrl);
+        selectedPhoto = null;
+        uploadedPhotoUrl = '';
+        uploadedPhotoFile = null;
+        photoInput.value = '';
+        photoPreview.removeAttribute('src');
+        photoPreviewWrap.hidden = true;
+        photoPickBtn.hidden = false;
+      }
+
+      photoPickBtn.addEventListener('click', function () { photoInput.click(); });
+      photoReselectBtn.addEventListener('click', function () { photoInput.click(); });
+      photoRemoveBtn.addEventListener('click', function () {
+        clearPhotoSelection();
+        clearError('photo');
+      });
+
+      photoInput.addEventListener('change', function () {
+        var f = photoInput.files && photoInput.files[0];
+        if (!f) return;
+        if (!/^image\//i.test(f.type)) {
+          setError('photo', '이미지 파일만 선택할 수 있습니다.');
+          photoInput.value = '';
+          return;
+        }
+        if (f.size > PHOTO_MAX_INPUT_BYTES) {
+          setError('photo', '사진 파일이 너무 큽니다. 25MB 이하 사진을 선택해 주세요.');
+          photoInput.value = '';
+          return;
+        }
+        clearError('photo');
+        if (selectedPhoto && selectedPhoto.previewUrl) URL.revokeObjectURL(selectedPhoto.previewUrl);
+        selectedPhoto = { file: f, previewUrl: URL.createObjectURL(f) };
+        uploadedPhotoUrl = '';
+        uploadedPhotoFile = null;
+        photoPreview.src = selectedPhoto.previewUrl;
+        photoPreviewWrap.hidden = false;
+        photoPickBtn.hidden = true;
+        photoName.textContent = f.name || '선택한 사진';
+        photoSize.textContent = formatBytes(f.size) + ' · 제출 시 자동으로 줄여서 올립니다';
+      });
+
+      // ── 사진 축소(긴 변 최대 1000px, JPEG 0.85) 후 Storage 업로드 ─────────
+      function resizePhotoToBlob(file) {
+        return new Promise(function (resolve, reject) {
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () {
+            URL.revokeObjectURL(url);
+            try {
+              var w = img.naturalWidth || img.width;
+              var h = img.naturalHeight || img.height;
+              if (!w || !h) throw new Error('이미지 크기를 읽을 수 없습니다.');
+              var scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(w, h));
+              var cw = Math.max(1, Math.round(w * scale));
+              var ch = Math.max(1, Math.round(h * scale));
+              var canvas = document.createElement('canvas');
+              canvas.width = cw;
+              canvas.height = ch;
+              var ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, cw, ch);
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = 'high';
+              ctx.drawImage(img, 0, 0, cw, ch);
+              if (!canvas.toBlob) throw new Error('이 브라우저에서는 사진을 변환할 수 없습니다.');
+              canvas.toBlob(function (blob) {
+                if (blob) resolve(blob);
+                else reject(new Error('사진 변환에 실패했습니다.'));
+              }, 'image/jpeg', PHOTO_JPEG_QUALITY);
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            reject(new Error('사진 파일을 읽을 수 없습니다. 다른 사진을 선택해 주세요.'));
+          };
+          img.src = url;
+        });
+      }
+
+      function uploadPhoto(file) {
+        return resizePhotoToBlob(file).then(function (blob) {
+          var name = Date.now() + '_' + Math.random().toString(36).slice(2, 8) + '.jpg';
+          var objectUrl = SUPABASE_URL + '/storage/v1/object/' + STORAGE_BUCKET + '/' + encodeURIComponent(name);
+          return fetch(objectUrl, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': 'Bearer ' + SUPABASE_KEY,
+              'Content-Type': 'image/jpeg',
+              'Cache-Control': '3600'
+            },
+            body: blob
+          }).then(function (res) {
+            if (!res.ok) {
+              return res.text().then(function (body) {
+                throw new Error('storage HTTP ' + res.status + (body ? ' ' + body.slice(0, 200) : ''));
+              });
+            }
+            return SUPABASE_URL + '/storage/v1/object/public/' + STORAGE_BUCKET + '/' + encodeURIComponent(name);
+          });
+        });
+      }
+
       // ── 제출 ────────────────────────────────────────────────────────────
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -876,28 +1139,57 @@
 
         submitting = true;
         submitBtn.disabled = true;
-        submitLabel.textContent = '제출 중...';
+        submitLabel.textContent = selectedPhoto ? '사진 올리는 중...' : '제출 중...';
         submitError.hidden = true;
 
-        fetch(ENDPOINT, {
-          method: 'POST',
-          headers: {
-            'apikey': SUPABASE_KEY,
-            'Authorization': 'Bearer ' + SUPABASE_KEY,
-            'Content-Type': 'application/json',
-            'Prefer': 'return=minimal'
-          },
-          body: JSON.stringify(payload)
-        }).then(function (res) {
-          if (!res.ok) {
-            return res.text().then(function (body) {
-              throw new Error('HTTP ' + res.status + (body ? ' ' + body.slice(0, 200) : ''));
+        var photoFile = selectedPhoto ? selectedPhoto.file : null;
+        var photoPromise;
+        if (photoFile) {
+          if (uploadedPhotoUrl && uploadedPhotoFile === photoFile) {
+            photoPromise = Promise.resolve(uploadedPhotoUrl);
+          } else {
+            photoPromise = uploadPhoto(photoFile).then(function (photoUrl) {
+              uploadedPhotoUrl = photoUrl;
+              uploadedPhotoFile = photoFile;
+              return photoUrl;
+            }, function (err) {
+              if (err) err.stage = 'photo';
+              throw err;
             });
           }
-          showDone(payload);
+        } else {
+          photoPromise = Promise.resolve('');
+        }
+
+        photoPromise.then(function (photoUrl) {
+          if (photoUrl) payload.photo_url = photoUrl;
+          submitLabel.textContent = '제출 중...';
+          return fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': 'Bearer ' + SUPABASE_KEY,
+              'Content-Type': 'application/json',
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify(payload)
+          }).then(function (res) {
+            if (!res.ok) {
+              return res.text().then(function (body) {
+                var err = new Error('HTTP ' + res.status + (body ? ' ' + body.slice(0, 200) : ''));
+                err.stage = 'submit';
+                throw err;
+              });
+            }
+            showDone(payload);
+          });
         }).catch(function (err) {
           console.warn('[가입신청] 제출 실패:', err);
-          submitError.textContent = '제출에 실패했습니다. 인터넷 연결을 확인하신 뒤 다시 한 번 제출해 주세요.';
+          var msg = '제출에 실패했습니다. 인터넷 연결을 확인하신 뒤 다시 한 번 제출해 주세요.';
+          if (err && err.stage === 'photo') {
+            msg = '사진 업로드에 실패했습니다. 잠시 후 다시 시도하시거나, 사진을 빼고 제출해 주세요.';
+          }
+          submitError.textContent = msg;
           submitError.hidden = false;
           submitBtn.disabled = false;
           submitLabel.textContent = '가입 신청서 제출';
@@ -916,6 +1208,7 @@
           ['군번', payload.service_number || '미입력'],
           ['주소', payload.address],
           ['직업·직장', payload.job],
+          ['본인 사진', payload.photo_url ? payload.photo_url : '미첨부'],
           ['추천인·메모', payload.note || '미입력']
         ];
 
@@ -926,7 +1219,22 @@
           var dt = document.createElement('dt');
           dt.textContent = row[0];
           var dd = document.createElement('dd');
-          dd.textContent = row[1];
+          if (row[0] === '본인 사진' && payload.photo_url) {
+            var box = document.createElement('span');
+            box.className = 'summary-photo-wrap';
+            var im = document.createElement('img');
+            im.className = 'summary-photo';
+            im.src = payload.photo_url;
+            im.alt = '첨부한 본인 사진';
+            var tx = document.createElement('span');
+            tx.className = 'summary-photo-text';
+            tx.textContent = '첨부됨';
+            box.appendChild(im);
+            box.appendChild(tx);
+            dd.appendChild(box);
+          } else {
+            dd.textContent = row[1];
+          }
           wrap.appendChild(dt);
           wrap.appendChild(dd);
           doneSummary.appendChild(wrap);
@@ -939,6 +1247,7 @@
 
       resetBtn.addEventListener('click', function () {
         form.reset();
+        clearPhotoSelection();
         selectedBranch = '';
         branchChips.forEach(function (c) { c.classList.remove('selected'); });
         branchOtherWrap.hidden = true;
