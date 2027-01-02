@@ -195,6 +195,7 @@
     .apps td.c-num { color: var(--muted); }
     .apps .c-photo { width: 58px; }
     .apps td.c-name { font-weight: 800; white-space: nowrap; color: #0f172a; font-size: 14px; }
+    .apps td.c-name .name-en { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; }
     .apps td.c-birth, .apps td.c-phone, .apps td.c-svc, .apps td.c-mil, .apps td.c-job { white-space: nowrap; }
     .apps td.c-addr { min-width: 130px; max-width: 230px; word-break: break-word; }
     .apps td.c-note { min-width: 100px; max-width: 190px; white-space: pre-line; word-break: break-word; color: #33465f; }
@@ -265,6 +266,7 @@
       align-items: center; justify-content: center; flex-shrink: 0;
     }
     .ac-name { font-size: 19px; font-weight: 800; color: #0f172a; }
+    .ac-name-en { margin-top: 1px; font-size: 14px; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; word-break: break-word; }
     .ac-sub { color: #33465f; font-size: 15px; margin-top: 3px; word-break: break-word; }
     .ac-rows { margin: 10px 0 0; border-top: 1px solid var(--line); padding-top: 8px; }
     .ac-row { display: flex; gap: 10px; padding: 3px 0; font-size: 15.5px; }
@@ -871,7 +873,10 @@
           ph.appendChild(photoThumb(it, 'thumb'));
           tr.appendChild(ph);
 
-          tr.appendChild(el('td', 'c-name', textOf(it.name) || '-'));
+          var nameTd = el('td', 'c-name');
+          nameTd.appendChild(document.createTextNode(textOf(it.name) || '-'));
+          if (textOf(it.name_en)) nameTd.appendChild(el('span', 'name-en', textOf(it.name_en)));
+          tr.appendChild(nameTd);
           tr.appendChild(el('td', 'c-birth', textOf(it.birth_date) || '-'));
           tr.appendChild(el('td', 'c-phone', textOf(it.phone) || '-'));
           tr.appendChild(el('td', 'c-mil', branchRank(it)));
@@ -933,6 +938,7 @@
           nameRow.appendChild(el('span', 'ac-num', String(i + 1)));
           nameRow.appendChild(el('span', 'ac-name', textOf(it.name) || '(이름 없음)'));
           main.appendChild(nameRow);
+          if (textOf(it.name_en)) main.appendChild(el('div', 'ac-name-en', textOf(it.name_en)));
           main.appendChild(el('div', 'ac-sub', branchRank(it) + ' · ' + (textOf(it.birth_date) || '-')));
           main.appendChild(el('div', 'ac-sub', textOf(it.phone) || '-'));
           top.appendChild(main);
@@ -1069,6 +1075,7 @@
         state.items.forEach(function (it, i) {
           var k = kst(it.created_at);
           lines.push((i + 1) + '. ' + (textOf(it.name) || '(이름 없음)') + ' (' + statusOf(it) + ')');
+          if (textOf(it.name_en)) lines.push('  · 영문 성명 ' + textOf(it.name_en));
           lines.push('  · 생년월일 ' + (textOf(it.birth_date) || '-') + ' · 연락처 ' + (textOf(it.phone) || '-'));
           lines.push('  · ' + branchRank(it) + ' · 군번 ' + (textOf(it.service_number) || '-'));
           lines.push('  · 주소 ' + (textOf(it.address) || '-'));

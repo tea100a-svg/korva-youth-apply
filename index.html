@@ -586,10 +586,22 @@
             <p class="err-msg" id="err-name" role="alert"></p>
           </div>
 
-          <!-- 2. 생년월일 -->
+          <!-- 2. 성명 (영문) -->
+          <div class="field" data-field="name_en">
+            <label class="label" for="name_en">
+              <span class="num">2</span><span class="label-text">성명 (영문)</span><span class="tag req">필수</span>
+            </label>
+            <input class="input" id="name_en" name="name_en" type="text" autocomplete="off"
+                   autocapitalize="characters" spellcheck="false" lang="en"
+                   placeholder="예: HONG GILDONG" maxlength="60" required aria-describedby="help-name_en err-name_en" />
+            <p class="help" id="help-name_en">여권이나 공식 서류에 쓰는 영문 이름을 적어 주세요. (모르시면 발음대로 입력)</p>
+            <p class="err-msg" id="err-name_en" role="alert"></p>
+          </div>
+
+          <!-- 3. 생년월일 -->
           <div class="field" data-field="birth_date">
             <label class="label" for="birth_date">
-              <span class="num">2</span><span class="label-text">생년월일</span><span class="tag req">필수</span>
+              <span class="num">3</span><span class="label-text">생년월일</span><span class="tag req">필수</span>
             </label>
             <input class="input" id="birth_date" name="birth_date" type="text" inputmode="numeric"
                    autocomplete="bday" placeholder="예: 1985-03-15 또는 850315" maxlength="10" required aria-describedby="help-birth err-birth_date" />
@@ -597,10 +609,10 @@
             <p class="err-msg" id="err-birth_date" role="alert"></p>
           </div>
 
-          <!-- 3. 연락처 -->
+          <!-- 4. 연락처 -->
           <div class="field" data-field="phone">
             <label class="label" for="phone">
-              <span class="num">3</span><span class="label-text">연락처</span><span class="tag req">필수</span>
+              <span class="num">4</span><span class="label-text">연락처</span><span class="tag req">필수</span>
             </label>
             <input class="input" id="phone" name="phone" type="tel" inputmode="numeric"
                    autocomplete="tel" placeholder="010-1234-5678" maxlength="13" required aria-describedby="help-phone err-phone" />
@@ -608,10 +620,10 @@
             <p class="err-msg" id="err-phone" role="alert"></p>
           </div>
 
-          <!-- 4. 군종 -->
+          <!-- 5. 군종 -->
           <div class="field" data-field="military_branch">
             <div class="label" id="label-branch">
-              <span class="num">4</span><span class="label-text">군종</span><span class="tag req">필수</span>
+              <span class="num">5</span><span class="label-text">군종</span><span class="tag req">필수</span>
             </div>
             <div class="chips chips-3" id="branchChips" role="group" aria-labelledby="label-branch">
               <button type="button" class="chip" data-branch="육군">육군</button>
@@ -628,10 +640,10 @@
             <p class="err-msg" id="err-military_branch" role="alert"></p>
           </div>
 
-          <!-- 5. 계급 -->
+          <!-- 6. 계급 -->
           <div class="field" data-field="rank">
             <div class="label" id="label-rank">
-              <span class="num">5</span><span class="label-text">계급</span><span class="tag req">필수</span>
+              <span class="num">6</span><span class="label-text">계급</span><span class="tag req">필수</span>
             </div>
             <div class="chips chips-4" id="rankChips" role="group" aria-labelledby="label-rank">
               <button type="button" class="chip" data-rank="이병">이병</button>
@@ -651,20 +663,20 @@
             <p class="err-msg" id="err-rank" role="alert"></p>
           </div>
 
-          <!-- 6. 군번 -->
+          <!-- 7. 군번 -->
           <div class="field" data-field="service_number">
             <label class="label" for="service_number">
-              <span class="num">6</span><span class="label-text">군번</span><span class="tag opt">선택</span>
+              <span class="num">7</span><span class="label-text">군번</span><span class="tag opt">선택</span>
             </label>
             <input class="input" id="service_number" name="service_number" type="text" autocomplete="off"
                    placeholder="예: 12-345678-90" maxlength="30" aria-describedby="help-service" />
             <p class="help" id="help-service">기억나지 않으면 비워 두셔도 됩니다.</p>
           </div>
 
-          <!-- 7. 주소 -->
+          <!-- 8. 주소 -->
           <div class="field" data-field="address">
             <label class="label" for="address">
-              <span class="num">7</span><span class="label-text">주소</span><span class="tag req">필수</span>
+              <span class="num">8</span><span class="label-text">주소</span><span class="tag req">필수</span>
             </label>
             <input class="input" id="address" name="address" type="text" autocomplete="street-address"
                    placeholder="예: 서산시 해미면 ..." maxlength="120" required aria-describedby="help-address err-address" />
@@ -672,20 +684,20 @@
             <p class="err-msg" id="err-address" role="alert"></p>
           </div>
 
-          <!-- 8. 직업 또는 직장 -->
+          <!-- 9. 직업 또는 직장 -->
           <div class="field" data-field="job">
             <label class="label" for="job">
-              <span class="num">8</span><span class="label-text">직업 또는 직장</span><span class="tag req">필수</span>
+              <span class="num">9</span><span class="label-text">직업 또는 직장</span><span class="tag req">필수</span>
             </label>
             <input class="input" id="job" name="job" type="text" autocomplete="organization-title"
                    placeholder="예: 회사원, 자영업, 공무원, 학생" maxlength="60" required aria-describedby="err-job" />
             <p class="err-msg" id="err-job" role="alert"></p>
           </div>
 
-          <!-- 9. 본인 사진 -->
+          <!-- 10. 본인 사진 -->
           <div class="field" data-field="photo">
             <div class="label">
-              <span class="num">9</span><span class="label-text">본인 사진</span><span class="tag opt">선택</span>
+              <span class="num">10</span><span class="label-text">본인 사진</span><span class="tag opt">선택</span>
             </div>
             <p class="help photo-help" id="help-photo">회원 명부 등록용 사진입니다. 지금 없으시면 비워 두셔도 됩니다.</p>
             <input class="photo-input" id="photo" name="photo" type="file" accept="image/*"
@@ -712,10 +724,10 @@
             <p class="err-msg" id="err-photo" role="alert"></p>
           </div>
 
-          <!-- 10. 추천인 / 메모 -->
+          <!-- 11. 추천인 / 메모 -->
           <div class="field" data-field="note">
             <label class="label" for="note">
-              <span class="num">10</span><span class="label-text">추천인 / 메모</span><span class="tag opt">선택</span>
+              <span class="num">11</span><span class="label-text">추천인 / 메모</span><span class="tag opt">선택</span>
             </label>
             <textarea class="textarea" id="note" name="note" rows="3" maxlength="500"
                       placeholder="추천인 성함이나 전달하실 내용이 있으면 적어 주세요."></textarea>
@@ -785,6 +797,7 @@
       var resetBtn = $('#resetBtn');
 
       var nameInput = $('#name');
+      var nameEnInput = $('#name_en');
       var birthInput = $('#birth_date');
       var phoneInput = $('#phone');
       var branchChips = Array.prototype.slice.call(document.querySelectorAll('#branchChips .chip'));
@@ -819,7 +832,7 @@
       var selectedBranch = '';
       var submitting = false;
 
-      var REQUIRED_FIELDS = ['name', 'birth_date', 'phone', 'military_branch', 'rank', 'address', 'job'];
+      var REQUIRED_FIELDS = ['name', 'name_en', 'birth_date', 'phone', 'military_branch', 'rank', 'address', 'job'];
 
       // ── 오류 표시 ───────────────────────────────────────────────────────
       function fieldWrap(field) {
@@ -903,6 +916,25 @@
         return true;
       }
 
+      // ── 영문 성명 정규화 · 검증 ──────────────────────────────────────────
+      // 영문 대문자, 공백, 하이픈(-), 아포스트로피(')만 허용한다.
+      var NAME_EN_RE = /^[A-Z][A-Z '\-]*$/;
+      var HANGUL_RE = /[가-힣ㄱ-ㅎㅏ-ㅣ]/;
+      function tidyNameEn(str) {
+        return String(str || '').toUpperCase()
+          .replace(/[\u2018\u2019\u02BC`]/g, "'")
+          .replace(/ {2,}/g, ' ');
+      }
+      function normalizeNameEn(raw) {
+        return tidyNameEn(raw).trim();
+      }
+      function nameEnError(v) {
+        if (!v) return '영문 성명을 입력해 주세요.';
+        if (HANGUL_RE.test(v)) return '한글은 영문 성명 칸에 넣을 수 없습니다. 여권에 적힌 대로 영문으로 적어 주세요. (예: HONG GILDONG)';
+        if (!NAME_EN_RE.test(v)) return '영문 글자, 공백, 하이픈(-), 아포스트로피(\')만 입력할 수 있습니다. (예: HONG GILDONG)';
+        return '';
+      }
+
       // ── 군종 칩 ─────────────────────────────────────────────────────────
       branchChips.forEach(function (chip) {
         chip.addEventListener('click', function () {
@@ -941,6 +973,31 @@
 
       // ── 입력 이벤트로 오류 지우기 ───────────────────────────────────────
       nameInput.addEventListener('input', function () { clearError('name'); });
+
+      nameEnInput.addEventListener('input', function () {
+        var raw = nameEnInput.value;
+        var s = nameEnInput.selectionStart, e = nameEnInput.selectionEnd;
+        var out = tidyNameEn(raw);
+        if (out !== raw) {
+          nameEnInput.value = out;
+          if (s != null && e != null) {
+            // 대문자 변환·공백 정리 뒤에도 커서가 같은 글자 옆에 있도록 위치를 다시 계산한다.
+            var ns = tidyNameEn(raw.slice(0, s)).length;
+            var ne = tidyNameEn(raw.slice(0, e)).length;
+            try { nameEnInput.setSelectionRange(ns, ne); } catch (err) {}
+          }
+        }
+        var msg = nameEnError(normalizeNameEn(nameEnInput.value));
+        if (msg && fieldWrap('name_en').classList.contains('invalid')) setError('name_en', msg);
+        else if (!msg) clearError('name_en');
+      });
+      nameEnInput.addEventListener('blur', function () {
+        var norm = normalizeNameEn(nameEnInput.value);
+        if (norm !== nameEnInput.value) nameEnInput.value = norm;
+        var msg = nameEnError(norm);
+        if (norm && msg) setError('name_en', msg);
+        else if (!msg) clearError('name_en');
+      });
       addressInput.addEventListener('input', function () { clearError('address'); });
       jobInput.addEventListener('input', function () { clearError('job'); });
 
@@ -964,6 +1021,11 @@
         var name = nameInput.value.trim();
         if (!name) errors.name = '성명을 입력해 주세요.';
         values.name = name;
+
+        var nameEn = normalizeNameEn(nameEnInput.value);
+        var nameEnMsg = nameEnError(nameEn);
+        if (nameEnMsg) errors.name_en = nameEnMsg;
+        values.name_en = nameEn;
 
         var birthRaw = birthInput.value.trim();
         var birthIso = normalizeBirthDate(birthRaw);
@@ -1140,9 +1202,11 @@
 
         var v = result.values;
         if (v.birth_date) birthInput.value = v.birth_date;
+        if (v.name_en) nameEnInput.value = v.name_en;
 
         var payload = {
           name: v.name,
+          name_en: v.name_en,
           birth_date: v.birth_date,
           phone: v.phone,
           military_branch: v.military_branch,
@@ -1217,6 +1281,7 @@
       function showDone(payload) {
         var rows = [
           ['성명', payload.name],
+          ['영문 성명', payload.name_en],
           ['생년월일', payload.birth_date],
           ['연락처', payload.phone],
           ['군종', payload.military_branch],
